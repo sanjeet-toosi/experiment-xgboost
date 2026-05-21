@@ -1,0 +1,123 @@
+scanzer_execution_policy:
+
+  metadata:
+    profile_name: regulated_finance_demo
+    version: v1
+    owner: scanzer_demo
+
+  runtime_governance:
+
+    execution_mode: governed
+
+    replay_mode:
+      enabled: true
+      strategy: selective
+
+    execution_provenance:
+      enabled: true
+
+    divergence_detection:
+      enabled: true
+
+    signature_verification:
+      enabled: true
+
+  numerical_controls:
+
+    precision_mode:
+      active: FP32
+
+    deterministic_kernels:
+      enabled: true
+
+    deterministic_reduction:
+      strategy: fixed_binary_tree
+
+    fixed_seed:
+      enabled: true
+      value: 42
+
+    mixed_precision:
+      enabled: false
+
+    tensor_core_usage:
+      enabled: false
+
+  hardware_controls:
+
+    cpu_gpu_cross_validation:
+      enabled: true
+
+    environment_capture:
+      enabled: true
+
+    execution_metadata:
+      capture:
+        - device
+        - precision
+        - policy
+        - model_version
+        - timestamp
+
+  replay_controls:
+
+    replay_trigger:
+      - signature_mismatch
+      - threshold_crossing
+
+    replay_scope:
+      active: inference_only
+
+    replay_policy:
+
+      precision_mode:
+        active: strict_fp32
+
+      deterministic_kernels:
+        enforced: true
+
+      fallback_device:
+        active: CPU
+
+  verification_controls:
+
+    divergence_threshold:
+      active: 0.0001
+
+    equivalence_mode:
+
+      type: bounded_equivalence
+
+      bounds:
+        prediction_delta: 0.0001
+
+    reproducibility_signature:
+
+      algorithm: sha256
+
+  output_controls:
+
+    decision_threshold:
+      active: 0.5000
+
+    threshold_sensitive_monitoring:
+      enabled: true
+
+  provenance_controls:
+
+    provenance_storage:
+      enabled: true
+
+    replay_history_tracking:
+      enabled: true
+
+    execution_logging:
+      level: verbose
+
+  ui_controls:
+
+    live_divergence_visualization:
+      enabled: true
+
+    replay_timeline:
+      enabled: true
